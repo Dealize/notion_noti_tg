@@ -3,7 +3,7 @@ fastapi==0.115.0
 uvicorn[standard]==0.32.0
 
 # Telegram Bot
-python-telegram-bot==22.6
+python-telegram-bot==22.5
 
 # Notion API
 httpx==0.28.0
@@ -19,3 +19,6 @@ aiosqlite==0.20.0
 
 # 日志
 loguru==0.7.3
+
+# Testing
+pytest==7.4.0
