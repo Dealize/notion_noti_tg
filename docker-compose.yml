@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   notion-tg-bot:
     build: .
@@ -11,6 +9,8 @@ services:
       - ./data:/app/data
       - ./config:/app/config
       - ./.env:/app/.env
+    env_file:
+      - .env
     environment:
       - TZ=Asia/Shanghai
     healthcheck:

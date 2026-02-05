@@ -13,6 +13,9 @@ load_dotenv()
 def create_app() -> FastAPI:
     app = FastAPI(title="Notion Telegram Notifier")
     app.include_router(router)
+    @app.get("/health")
+    async def health():
+        return {"status": "ok"}
     return app
 
 

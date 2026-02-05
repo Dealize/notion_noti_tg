@@ -1,24 +1,22 @@
-FROM python:3.12-slim
+FROM python:3.12-slim AS builder
 
 WORKDIR /app
-
-# 安装依赖
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install --no-cache-dir --user -r requirements.txt
 
-# 复制代码
+FROM python:3.12-slim
+
+ENV PATH=/root/.local/bin:$PATH
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+COPY --from=builder /root/.local /root/.local
 COPY src/ ./src/
 COPY config/ ./config/
+COPY .env.example .env
 
-# 创建数据目录
-RUN mkdir -p /app/data
+RUN mkdir -p data
 
-# 环境变量
-ENV PYTHONUNBUFFERED=1
-ENV PYTHONPATH=/app
-
-# 暴露端口
 EXPOSE 8000
 
-# 启动命令
 CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
