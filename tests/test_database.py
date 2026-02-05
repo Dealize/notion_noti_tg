@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-sys.path.append(str(SRC))
+sys.path.insert(0, str(SRC))
 
 from database import Database  # noqa: E402
 
