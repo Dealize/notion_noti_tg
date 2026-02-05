@@ -1,0 +1,136 @@
+# AI 读取专用 - 团队人员映射
+# 人类阅读请查看 team-mapping.md
+
+members:
+  - tg_nickname: door
+    tg_username: "@holddoordoor2"
+    tg_id: 7510111701
+    notion_username: Crash
+    notion_user_id: "4047d7db-0dbd-46b0-9232-5913c5d4a64b"
+    role: 老板
+
+  - tg_nickname: "911"
+    tg_username: "@Callnineone1"
+    tg_id: 5604279621
+    notion_username: "911"
+    notion_user_id: "67fa5f84-7ab7-44c9-8046-70e2feac548b"
+    role: 产品
+
+  - tg_nickname: storm
+    tg_username: "@Hello_storm"
+    tg_id: 7929465513
+    notion_username: storm
+    notion_user_id: "292d872b-594c-81d9-a468-0002711c2fa7"
+    role: 产品
+
+  - tg_nickname: noka
+    tg_username: null
+    tg_id: 8204916594
+    notion_username: noka
+    notion_user_id: "25ad872b-594c-816e-b3d4-000227ded337"
+    role: 前端
+
+  - tg_nickname: automan
+    tg_username: "@automan89"
+    tg_id: 7173487082
+    notion_username: Cam danh
+    notion_user_id: "24fd872b-594c-8114-a639-00021c866dd1"
+    role: 测试
+
+  - tg_nickname: titi
+    tg_username: "@Magic1105"
+    tg_id: 6839023435
+    notion_username: Caroline
+    notion_user_id: "b6cf183b-8caf-4153-af15-ee484699923f"
+    role: 产品
+
+  - tg_nickname: hammer
+    tg_username: "@hammerOe"
+    tg_id: 7348080935
+    notion_username: hammer
+    notion_user_id: "178d872b-594c-81fd-9e66-000261fe0583"
+    role: 前端
+
+  - tg_nickname: jerry
+    tg_username: "@ios_jerrrry"
+    tg_id: 8538352690
+    notion_username: Jerry
+    notion_user_id: "41401e2d-d4d7-43e8-980e-46117ec4580d"
+    role: iOS
+
+  - tg_nickname: 小浩
+    tg_username: "@fgdtr645e3w4esfdf"
+    tg_id: 7052095526
+    notion_username: xiaohao
+    notion_user_id: "26ad872b-594c-81af-80e2-0002e52a62c1"
+    role: 后端
+
+  - tg_nickname: cha
+    tg_username: "@ycc_cccc"
+    tg_id: 7891325856
+    notion_username: yc
+    notion_user_id: "eb24844d-7765-4a44-bb63-20068c203e9b"
+    role: Android
+    aliases: [ycc]
+
+  - tg_nickname: 栖梦
+    tg_username: "@xmrhapsody"
+    tg_id: 8291442110
+    notion_username: huya st111
+    notion_user_id: "27bd872b-594c-8146-8054-0002f5d94cf0"
+    role: 后端
+
+  - tg_nickname: gavin
+    tg_username: "@wwwgavin"
+    tg_id: 7040728013
+    notion_username: Darra Baugh
+    notion_user_id: "29ad872b-594c-8187-bef2-00026e7bf6cc"
+    role: iOS(音视频/VPN)
+
+  - tg_nickname: yanxi
+    tg_username: "@yxbtc8"
+    tg_id: 1417908871
+    notion_username: Eric
+    notion_user_id: "298d872b-594c-8173-abae-00023805d004"
+    role: Android(音视频/VPN)
+
+  - tg_nickname: panda
+    tg_username: "@ars_gooner"
+    tg_id: 7132240724
+    notion_username: Panda
+    notion_user_id: "1c1d872b-594c-8111-8a77-0002dfcefcb3"
+    role: Flutter
+
+  - tg_nickname: 冷
+    tg_username: null
+    tg_id: 7396592578
+    notion_username: 冷 小菜
+    notion_user_id: "2c3d872b-594c-81c1-8377-0002c09ad085"
+    role: Flutter
+
+  - tg_nickname: rob
+    tg_username: "@chloepike"
+    tg_id: 6078477670
+    notion_username: Joan
+    notion_user_id: "1bed872b-594c-81e5-9fd9-0002126fe265"
+    role: 运维
+
+  - tg_nickname: lee
+    tg_username: "@LeeMalico"
+    tg_id: 6773804951
+    notion_username: null    # 无 Notion 账号
+    notion_user_id: null
+    role: 运维
+
+  - tg_nickname: Milo
+    tg_username: "@Milo2wait"
+    tg_id: 8495047212
+    notion_username: Milo
+    notion_user_id: "2d9d872b-594c-8124-8843-0002bdb41543"
+    role: Java后端
+
+special_roles:
+  管理层: [door]
+  产品: ["911", storm, titi]
+  测试: [automan]
+  IM开发: [jerry, cha]

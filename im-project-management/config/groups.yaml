@@ -1,0 +1,152 @@
+# AI 读取专用 - TG 群组配置
+# 人类阅读请查看 groups.md
+
+timezone: Asia/Shanghai
+
+# OpenClaw runtime defaults (optional; host may override)
+runtime:
+  history_limit: 50
+  dedup_ttl_seconds: 86400
+  cooldown_seconds: 30
+  quiet_hours:
+    start: "23:00"
+    end: "08:00"
+
+groups:
+  # 核心开发群组
+  - name: IM系列-开发群
+    group_id: -1002234859250
+    type: core
+    topics:
+      - id: 49995
+        name: 通知群
+        purpose: 定时报告和工单通知归口
+      - id: 46687
+        name: IM整体进度汇报
+        purpose: 每日20:00并行进度同步
+    ai_behavior:
+      - 监听 @bot 消息创建工单
+      - 定时报告发送到 Topic 49995
+      - 日常互动在原话题回复
+    triggers:
+      mentions: ["@bot"]
+      keywords: ["Bug", "报错", "闪退", "error", "无法"]
+      mode: suggest_only # suggest_only | auto_create (auto_create is discouraged)
+      cooldown_seconds: 30
+
+  - name: im-客诉处理群
+    group_id: -1003456378440
+    type: complaint
+    ai_behavior:
+      - 监听讨论识别需要创建工单的问题
+      - 发送客诉相关超期提醒
+    triggers:
+      keywords: ["客诉", "反馈", "投诉", "无法", "报错", "闪退"]
+      mode: suggest_only
+      cooldown_seconds: 60
+
+  - name: im重构
+    group_id: -5003745239
+    type: dev
+    ai_behavior: []
+    triggers:
+      mentions: ["@bot"]
+      mode: suggest_only
+
+  - name: IM-明日工作计划汇报
+    group_id: -1003426289164
+    type: planning
+    ai_behavior:
+      - 监听消息自动识别负责人创建工单
+      - 每周四检测下周迭代计划
+      - 22:00 催办计划
+      - 22:30 核查漏报名单
+      - 23:00 同步到 Notion
+    triggers:
+      keywords: ["明天计划", "下周排期", "上线", "发布", "发版", "备案", "域名"]
+      mode: parse_only
+      cooldown_seconds: 30
+
+  # 服务端 & 运维群组
+  - name: layababa backend
+    group_id: -1003307860150
+    type: backend
+    ai_behavior: []
+    triggers:
+      mentions: ["@bot"]
+      mode: suggest_only
+
+  - name: im&fore 运维
+    group_id: -1003246308623
+    type: ops
+    ai_behavior: []
+    triggers:
+      mentions: ["@bot"]
+      mode: suggest_only
+
+  # 专项群组
+  - name: A包小组
+    group_id: -1003063708077
+    type: special
+    scope: [音视频, VPN, 上架]
+    ai_behavior: []
+
+  - name: door 报毒 TF
+    group_id: -1003234360635
+    type: external
+    contact:
+      username: "@fangdu8888"
+      tg_id: 1790760900
+    trigger: 安卓报毒/苹果掉签
+
+  - name: 域名防红—door
+    group_id: -4972352370
+    type: external
+    contact:
+      username: "@Coolanyun"
+      tg_id: 7900269292
+    trigger: 域名爆红/屏蔽/打不开
+
+schedules:
+  - time: "10:00"
+    action: 超期工单提醒
+    target_group: -1002234859250
+    target_topic: 49995
+
+  - time: "20:00"
+    action: IM整体进度询问
+    target_group: -1002234859250
+    target_topic: 46687
+
+  - time: "22:00"
+    action: 每日工作催办
+    target_group: -1003426289164
+
+  - time: "22:30"
+    action: 遗漏核查
+    target_group: -1003426289164
+
+  - time: "23:00"
+    action: 计划同步到Notion
+    target_group: -1003426289164
+
+  - time: "04:00"
+    action: 知识清洗与持久化
+    target_group: -1002234859250
+    target_topic: 49995
+
+  - time: "06:00"
+    action: 系统自检
+    target_group: -1002234859250
+    target_topic: 49995
+
+external_contacts:
+  - purpose: 报毒处理/苹果补签
+    username: "@fangdu8888"
+    tg_id: 1790760900
+    group: door 报毒 TF
+
+  - purpose: 域名防红处理
+    username: "@Coolanyun"
+    tg_id: 7900269292
+    group: 域名防红—door

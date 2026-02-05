@@ -1,0 +1,73 @@
+# Notion Webhook 数据库订阅配置
+# 每个数据库独立配置字段映射
+
+databases:
+  - id: 821305f1-139f-4220-b92f-b2c463e43c86
+    name: IM重构 Bug工单
+    enabled: true
+    fields:
+      title: 标题
+      assignee: 人员
+      creator: 创建者
+      status: 任务状态
+      priority: 优先级
+
+  - id: 2d903d20-56ed-8172-9fea-f62cc63fb5ad
+    name: BugList
+    enabled: true
+    fields:
+      title: 简述
+      assignee: 指派
+      creator: 创建
+      status: 需求状态
+      priority: 开发优先级
+
+  - id: 2c403d20-56ed-808b-9acf-f06ae58ffb94
+    name: 需求池
+    enabled: true
+    fields:
+      title: 简述
+      assignee: 指派
+      creator: 创建
+      status: 需求状态
+      priority: 开发优先级
+
+  - id: 25a03d20-56ed-8084-bb2c-d63d46820572
+    name: 需求计划
+    enabled: true
+    fields:
+      title: 名称
+      assignee: 指派
+      creator: 创建
+      status: 需求状态
+      priority: 开发优先级
+
+  - id: 2fa03d20-56ed-801c-b781-d02a44befbf5
+    name: 每日工作计划
+    enabled: true
+    fields:
+      title: 计划内容
+      assignee: 负责人
+      creator: null
+      status: 状态
+      priority: null
+
+  - id: 2fa03d20-56ed-803d-b03a-e3de3cde9770
+    name: 迭代计划
+    enabled: false
+    fields:
+      title: 名称
+      assignee: null
+      creator: null
+      status: null
+      priority: null
+
+  - id: 2fa03d20-56ed-80f7-9f36-d6ae5164e294
+    name: IM产品全景文档
+    enabled: false
+    fields:
+      title: 名称
+      assignee: null
+      creator: null
+      status: null
+      priority: null

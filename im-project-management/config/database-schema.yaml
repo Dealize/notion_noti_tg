@@ -1,0 +1,144 @@
+# AI 读取专用 - Notion 数据库结构
+# 人类阅读请查看 database-schema.md
+# 最后更新: 2026-02-05
+
+databases:
+  - name: IM重构 Bug工单
+    id: 821305f1-139f-4220-b92f-b2c463e43c86
+    icon: "🏆"
+    purpose: IM 重构 Bug 快速追踪
+    properties:
+      标题: { id: title, type: title }
+      任务状态: { id: "e%3Ert", type: status }
+      优先级: { id: "a%5BLr", type: select, options: [P0, P1, P2] }
+      人员: { id: "V%7CQs", type: people }
+      聊天项目: { id: xlNA, type: select }
+      创建者: { id: "%3A%7B%3Cu", type: created_by }
+      创建时间: { id: ZjFV, type: created_time }
+      上次编辑者: { id: "p%3CsW", type: last_edited_by }
+      上次编辑时间: { id: xXaT, type: last_edited_time }
+    status_options:
+      todo: [未开始, 开发中]
+      in_progress: [修复中, 提交测试, 测试不通过]
+      complete: [验收完成, 废弃]
+
+  - name: BugList
+    id: 2d903d20-56ed-8172-9fea-f62cc63fb5ad
+    purpose: 完整 Bug 管理
+    properties:
+      简述: { id: title, type: title }
+      需求状态: { id: "8daa4057-9d86-443d-90dd-4ddb73c4dc53", type: status }
+      开发优先级: { id: "5ae08972-4298-4516-bb7f-53848bc1c3ed", type: select }
+      指派: { id: KhmQ, type: people }
+      聊天项目: { id: "v%3EKe", type: select }
+      用户端系统: { id: "notion%3A%2F%2Ftasks%2Ftags_property", type: multi_select }
+      任务同步状态: { id: brgo, type: multi_select }
+      预估完成时间: { id: "F%3C~g", type: date }
+      开始时间: { id: "z%7Bj%5D", type: date }
+      上级任务: { id: "%3Bhu%5B", type: relation }
+      子级任务: { id: "h%5BFY", type: relation }
+      需求池: { id: "Fa%3E_", type: relation }
+      迭代计划: { id: "%60a%3CG", type: relation }
+      创建: { id: "to%3F%5C", type: created_by }
+      更新: { id: "z%5B%3Bn", type: last_edited_by }
+      更新时间: { id: "%5Cdq%5B", type: last_edited_time }
+    status_options:
+      todo: [测了没通过, 提交BUG, 未开始, 安排开发]
+      in_progress: [待修改, 产品设计, 开发中, 提交测试]
+      complete: [已验证, 放弃, 归档]
+
+  - name: 需求池
+    id: 2c403d20-56ed-808b-9acf-f06ae58ffb94
+    purpose: 需求管理
+    properties:
+      简述: { id: title, type: title }
+      需求状态: { id: "8daa4057-9d86-443d-90dd-4ddb73c4dc53", type: status }
+      开发优先级: { id: "5ae08972-4298-4516-bb7f-53848bc1c3ed", type: select }
+      指派: { id: KhmQ, type: people }
+      聊天项目: { id: "v%3EKe", type: multi_select }
+      用户端系统: { id: "notion%3A%2F%2Ftasks%2Ftags_property", type: multi_select }
+      任务同步状态: { id: brgo, type: multi_select }
+      预估完成时间: { id: "F%3C~g", type: date }
+      开始时间: { id: "z%7Bj%5D", type: date }
+      上级任务: { id: "%3Bhu%5B", type: relation }
+      子级任务: { id: "h%5BFY", type: relation }
+      关联bug: { id: "y%5E%3Bp", type: relation }
+      迭代计划: { id: iSNt, type: relation }
+      每日工作计划: { id: "%5Cq%5Es", type: relation }
+      创建: { id: "to%3F%5C", type: created_by }
+      创建时间: { id: "%3COW%7C", type: created_time }
+      更新: { id: "z%5B%3Bn", type: last_edited_by }
+      更新时间: { id: "%5Cdq%5B", type: last_edited_time }
+    status_options:
+      todo: [未开始, 测了没通过, 安排开发, 未复现]
+      in_progress: [产品设计, 开发中, 提交测试]
+      complete: [已验证, 放弃, 归档]
+
+  - name: 需求计划
+    id: 25a03d20-56ed-8084-bb2c-d63d46820572
+    icon: "💻"
+    purpose: 甘特图排期
+    properties:
+      名称: { id: title, type: title }
+      需求状态: { id: "8daa4057-9d86-443d-90dd-4ddb73c4dc53", type: status }
+      开发优先级: { id: "5ae08972-4298-4516-bb7f-53848bc1c3ed", type: select }
+      指派: { id: KhmQ, type: people }
+      甘特图时间: { id: "F%3C~g", type: date }
+      上级项目: { id: Fmkz, type: relation }
+      子级项目: { id: "jf%5EY", type: relation }
+      创建: { id: "to%3F%5C", type: created_by }
+      更新: { id: "z%5B%3Bn", type: last_edited_by }
+      上次编辑时间: { id: Fecw, type: last_edited_time }
+    status_options:
+      todo: [未开始, 产品设计, 安排开发]
+      in_progress: [开发中, 提交测试]
+      complete: [完成, 放弃]
+
+  - name: 每日工作计划
+    id: 2fa03d20-56ed-801c-b781-d02a44befbf5
+    purpose: 个人工作计划追踪
+    properties:
+      计划内容: { id: title, type: title }
+      计划日期: { id: zdQW, type: date }
+      负责人: { id: "%5EFi%7B", type: people }
+      状态: { id: "%5B~T%60", type: status }
+      TG消息链接: { id: Q_dN, type: url }
+      迭代计划: { id: "Rs%3B%5D", type: relation }
+    status_options:
+      todo: [待开始]
+      in_progress: [进行中, 延期]
+      complete: [完成, 取消]
+
+  - name: 迭代计划
+    id: 2fa03d20-56ed-803d-b03a-e3de3cde9770
+    icon: "🚀"
+    purpose: 版本迭代管理
+    properties:
+      名称: { id: title, type: title }
+      需求池: { id: "Br%60x", type: relation }
+      BugList: { id: "jJ%3Ck", type: relation }
+
+  - name: IM产品全景文档
+    id: 2fa03d20-56ed-80f7-9f36-d6ae5164e294
+    icon: "🌏"
+    purpose: 知识沉淀
+    properties:
+      名称: { id: title, type: title }
+      平台: { id: "%3AXZk", type: multi_select }
+      所属聊天: { id: "EB%5B%3E", type: multi_select }
+      功能描述: { id: "%5CZhl", type: rich_text }
+      功能分类: { id: nR~W, type: select }
+      模块位置: { id: "J%5Dc%40", type: formula }
+      上级项目: { id: "%5CaNd", type: relation }
+      子级项目: { id: "zo%7Dc", type: relation }
+
+pages:
+  - name: 客诉问题收集
+    id: 2f103d20-56ed-80b6-a41b-edb40d09bbd0
+    icon: "📞"
+    purpose: 客诉问题记录
+
+  - name: 全功能说明
+    id: 2f103d20-56ed-80b1-934b-c133cc2d019e
+    icon: "📄"
+    purpose: IM 功能文档

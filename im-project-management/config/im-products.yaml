@@ -1,0 +1,116 @@
+# AI 读取专用 - IM 产品列表
+# 人类阅读请查看 im-products.md
+
+products:
+  - code: 知音
+    color: green
+    owner: "911"
+    dev_ios: jerry
+    dev_android: cha
+    aliases: [zy]
+
+  - code: 闲云
+    color: purple
+    owner: storm
+    dev_ios: jerry
+    dev_android: cha
+    aliases: [xy]
+
+  - code: 量讯
+    color: blue
+    owner: "911"
+    dev_ios: jerry
+    dev_android: cha
+    aliases: [lx]
+
+  - code: Forium
+    color: default
+    owner: "911"
+    dev_ios: jerry
+    dev_android: cha
+
+  - code: LINKA
+    color: green
+    owner: storm
+    dev_ios: jerry
+    dev_android: cha
+
+  - code: 聚信通
+    color: purple
+    owner: storm
+    dev_ios: jerry
+    dev_android: cha
+    aliases: [聚讯达, jxt]
+
+  - code: 福到
+    color: orange
+    owner: "911"
+    dev_ios: jerry
+    dev_android: cha
+    aliases: [fd]
+
+  - code: 绿源
+    color: green
+    owner: "911"
+    dev_ios: jerry
+    dev_android: cha
+    aliases: [ly]
+
+  - code: 安信通
+    color: blue
+    owner: storm
+    dev_ios: jerry
+    dev_android: cha
+    aliases: [axt]
+
+  - code: Fore
+    color: red
+    owner: titi
+    dev_ios: jerry
+    dev_android: cha
+
+  - code: 同调
+    color: cyan
+    owner: jerry
+    dev_ios: jerry
+    dev_android: cha
+
+  - code: 基准包
+    color: red
+    owner: null
+    dev_ios: jerry
+    dev_android: cha
+    aliases: [benchmark]
+    is_benchmark: true
+
+  - code: 信推
+    color: pink
+    owner: null
+    dev_client: yanxi      # 客户端开发 (iOS + Android)
+    dev_server: 栖梦       # 服务端开发
+    is_im: false
+
+  - code: 全局
+    color: orange
+    owner: null
+    is_global: true
+
+platforms:
+  - name: iOS
+    owners: [jerry, gavin]
+  - name: Android
+    owners: [cha, yanxi]
+  - name: Web
+    owners: [noka, hammer]
+  - name: Flutter
+    owners: [冷, panda]
+  - name: 后端
+    owners: [小浩, 栖梦]
+  - name: Java
+    owners: [Milo]
+
+sync_status:
+  - name: 基准包完成
+    color: green
+  - name: 客诉包完成
+    color: blue
